@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Booking - Flight Search</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">SAP</div>
+            <nav class="nav">
+                <button class="nav-item active">Home</button>
+                <div class="nav-group">
+                    <a href="#" class="nav-link">Travel</a>
+                    <a href="#" class="nav-link">Trip Library</a>
+                    <a href="#" class="nav-link">Templates</a>
+                </div>
+            </nav>
+            <div class="search-bar">
+                <input type="text" placeholder="Search" class="search-input">
+                <button class="search-btn">🔍</button>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn">🔖</button>
+                <button class="icon-btn">🔔</button>
+                <button class="icon-btn profile">👤</button>
+                <button class="cart-btn">
+                    🛒 Shopping Cart
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Departing Flight</h1>
+            <button class="skip-search-btn">Skip Search</button>
+        </div>
+
+        <div class="flight-info">
+            <div class="route-info">
+                <h2>Miami, FL (MIA) - Frankfurt (FRA)</h2>
+                <span class="departure-date">Departing August 24, 2024</span>
+                <button class="edit-search-btn">Edit Search</button>
+            </div>
+        </div>
+
+        <div class="filters-bar">
+            <button class="filter-btn">🔽 All Filters</button>
+            <button class="filter-btn">Stops ▼</button>
+            <button class="filter-btn">Carriers ▼</button>
+            <button class="filter-btn">Time ▼</button>
+            <button class="filter-btn">Policy ▼</button>
+            <div class="sort-control">
+                <label>Sort by Earliest Departure ▼</label>
+            </div>
+            <button class="view-toggle">List</button>
+        </div>
+
+        <div class="results-info">
+            <p>160 Round Trip Flights</p>
+            <p class="disclaimer">Round trip fares include taxes and fees. Additional fees may apply at checkout.</p>
+        </div>
+
+        <div class="budget-bar">
+            <div class="budget-item">
+                <span>Approved Trip Budget: $2500</span>
+            </div>
+            <div class="budget-item">
+                <span>Remaining Budget: $500</span>
+                <button class="info-btn">ℹ️</button>
+            </div>
+        </div>
+
+        <div class="flight-list" id="flightList">
+            <!-- Flight cards will be generated here -->
+        </div>
+
+        <button class="load-more-btn">View more flights</button>
+    </main>
+
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="close-cart" id="closeCart">✕</button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" disabled>Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
