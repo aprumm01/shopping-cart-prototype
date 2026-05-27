@@ -1,104 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Travel Booking - Flight Search</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adam Prumm — UX / Research Portfolio</title>
+  <meta name="description" content="UX researcher and product designer crafting human-centered experiences. Available for full-time roles.">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+  <link rel="stylesheet" href="assets/css/components.css">
 </head>
 <body>
-    <header class="header">
-        <div class="header-content">
-            <div class="logo">SAP</div>
-            <nav class="nav">
-                <button class="nav-item active">Home</button>
-                <div class="nav-group">
-                    <a href="#" class="nav-link">Travel</a>
-                    <a href="#" class="nav-link">Trip Library</a>
-                    <a href="#" class="nav-link">Templates</a>
-                </div>
-            </nav>
-            <div class="search-bar">
-                <input type="text" placeholder="Search" class="search-input">
-                <button class="search-btn">🔍</button>
-            </div>
-            <div class="header-actions">
-                <button class="icon-btn">🔖</button>
-                <button class="icon-btn">🔔</button>
-                <button class="icon-btn profile">👤</button>
-                <button class="cart-btn">
-                    🛒 Shopping Cart
-                    <span class="cart-badge" id="cartCount">0</span>
-                </button>
-            </div>
-        </div>
-    </header>
 
-    <main class="main-content">
-        <div class="page-header">
-            <h1>Departing Flight</h1>
-            <button class="skip-search-btn">Skip Search</button>
-        </div>
-
-        <div class="flight-info">
-            <div class="route-info">
-                <h2>Miami, FL (MIA) - Frankfurt (FRA)</h2>
-                <span class="departure-date">Departing August 24, 2024</span>
-                <button class="edit-search-btn">Edit Search</button>
-            </div>
-        </div>
-
-        <div class="filters-bar">
-            <button class="filter-btn">🔽 All Filters</button>
-            <button class="filter-btn">Stops ▼</button>
-            <button class="filter-btn">Carriers ▼</button>
-            <button class="filter-btn">Time ▼</button>
-            <button class="filter-btn">Policy ▼</button>
-            <div class="sort-control">
-                <label>Sort by Earliest Departure ▼</label>
-            </div>
-            <button class="view-toggle">List</button>
-        </div>
-
-        <div class="results-info">
-            <p>160 Round Trip Flights</p>
-            <p class="disclaimer">Round trip fares include taxes and fees. Additional fees may apply at checkout.</p>
-        </div>
-
-        <div class="budget-bar">
-            <div class="budget-item">
-                <span>Approved Trip Budget: $2500</span>
-            </div>
-            <div class="budget-item">
-                <span>Remaining Budget: $500</span>
-                <button class="info-btn">ℹ️</button>
-            </div>
-        </div>
-
-        <div class="flight-list" id="flightList">
-            <!-- Flight cards will be generated here -->
-        </div>
-
-        <button class="load-more-btn">View more flights</button>
-    </main>
-
-    <div class="cart-panel" id="cartPanel">
-        <div class="cart-header">
-            <h2>Shopping Cart</h2>
-            <button class="close-cart" id="closeCart">✕</button>
-        </div>
-        <div class="cart-content" id="cartContent">
-            <p class="empty-cart">Your cart is empty</p>
-        </div>
-        <div class="cart-footer">
-            <div class="cart-total">
-                <span>Total:</span>
-                <span id="cartTotal">$0</span>
-            </div>
-            <button class="checkout-btn" id="checkoutBtn" disabled>Proceed to Checkout</button>
-        </div>
+  <!-- ── Navigation ── -->
+  <nav class="site-nav" role="navigation" aria-label="Main">
+    <div class="container site-nav__inner">
+      <a href="index.html" class="site-nav__logo">AP<span>.</span></a>
+      <div class="site-nav__links">
+        <a href="index.html"       class="nav-link" data-page="home">Home</a>
+        <a href="#work"            class="nav-link" data-page="work">Work</a>
+        <a href="about.html"       class="nav-link" data-page="about">About</a>
+        <a href="contact.html"     class="nav-link" data-page="contact">Contact</a>
+      </div>
+      <a href="contact.html" class="btn btn-primary site-nav__cta">Available for hire</a>
+      <button class="site-nav__hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+  </nav>
 
-    <script src="script.js"></script>
+  <!-- Mobile drawer -->
+  <div class="site-nav__drawer" aria-hidden="true">
+    <a href="index.html"   class="nav-link" data-page="home">Home</a>
+    <a href="#work"        class="nav-link" data-page="work">Work</a>
+    <a href="about.html"   class="nav-link" data-page="about">About</a>
+    <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
+    <a href="contact.html" class="btn btn-primary">Available for hire</a>
+  </div>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__eyebrow">
+        <div class="hero__eyebrow-line"></div>
+        <span class="hero__eyebrow-text">UX Researcher &amp; Product Designer</span>
+      </div>
+      <h1 class="hero__heading">
+        Designing with<br><span>research at the core.</span>
+      </h1>
+      <p class="hero__sub">
+        I combine rigorous user research with interaction design to ship products people actually want to use. Currently seeking full-time UX/research roles.
+      </p>
+      <div class="hero__actions">
+        <a href="#work" class="btn btn-primary">View my work</a>
+        <a href="about.html" class="btn btn-outline">About me</a>
+      </div>
+
+      <div class="stat-bar">
+        <div class="stat-bar__item">
+          <span class="stat-bar__number">7+</span>
+          <span class="stat-bar__label">Case studies</span>
+        </div>
+        <div class="stat-bar__item">
+          <span class="stat-bar__number">5+</span>
+          <span class="stat-bar__label">Years experience</span>
+        </div>
+        <div class="stat-bar__item">
+          <span class="stat-bar__number">12+</span>
+          <span class="stat-bar__label">Products shipped</span>
+        </div>
+        <div class="stat-bar__item">
+          <span class="stat-bar__number">200+</span>
+          <span class="stat-bar__label">User interviews</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Work Grid ── -->
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__left">
+          <span class="section-label">Selected work</span>
+          <h2 class="display-md">Case studies</h2>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 1.5rem;">
+
+        <!-- Card 1 — Featured -->
+        <a href="work/enterprise-travel-booking.html" class="work-card" style="grid-column: span 2;">
+          <div class="work-card__thumb">
+            <img src="assets/img/screenshot.png" alt="Enterprise Travel Booking Prototype screenshot" loading="lazy">
+          </div>
+          <div class="work-card__body">
+            <div class="work-card__meta">
+              <span class="tag tag-accent">Featured</span>
+              <span class="tag tag-muted">Prototype</span>
+            </div>
+            <h3 class="work-card__title">Enterprise Travel Booking Prototype</h3>
+            <p class="work-card__desc">
+              End-to-end interactive prototype for SAP Concur's flight booking workflow. Validated with enterprise travel managers to surface friction points in multi-leg itinerary creation.
+            </p>
+            <span class="work-card__link">View case study →</span>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="work/user-research-study.html" class="work-card">
+          <div class="work-card__thumb">
+            <div class="work-card__thumb-placeholder">🔬</div>
+          </div>
+          <div class="work-card__body">
+            <div class="work-card__meta">
+              <span class="tag tag-muted">UX Research</span>
+            </div>
+            <h3 class="work-card__title">B2B Onboarding Research Study</h3>
+            <p class="work-card__desc">
+              Generative research study with 18 participants uncovering why B2B users abandon onboarding before first value.
+            </p>
+            <span class="work-card__link">View case study →</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="grid-3">
+
+        <!-- Card 3 -->
+        <a href="work/mobile-checkout-redesign.html" class="work-card">
+          <div class="work-card__thumb">
+            <div class="work-card__thumb-placeholder">📱</div>
+          </div>
+          <div class="work-card__body">
+            <div class="work-card__meta">
+              <span class="tag tag-muted">Product Design</span>
+            </div>
+            <h3 class="work-card__title">Mobile Checkout Redesign</h3>
+            <p class="work-card__desc">
+              Reduced cart abandonment by 23% through a streamlined 3-step mobile checkout informed by usability testing.
+            </p>
+            <span class="work-card__link">View case study →</span>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="work/design-system.html" class="work-card">
+          <div class="work-card__thumb">
+            <div class="work-card__thumb-placeholder">🎨</div>
+          </div>
+          <div class="work-card__body">
+            <div class="work-card__meta">
+              <span class="tag tag-muted">Design Systems</span>
+            </div>
+            <h3 class="work-card__title">Component Design System</h3>
+            <p class="work-card__desc">
+              Figma + code component library covering 60+ components adopted across 4 product teams.
+            </p>
+            <span class="work-card__link">View case study →</span>
+          </div>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="work/onboarding-flow.html" class="work-card">
+          <div class="work-card__thumb">
+            <div class="work-card__thumb-placeholder">🚀</div>
+          </div>
+          <div class="work-card__body">
+            <div class="work-card__meta">
+              <span class="tag tag-muted">UX Design</span>
+            </div>
+            <h3 class="work-card__title">New User Onboarding Flow</h3>
+            <p class="work-card__desc">
+              Redesigned progressive onboarding cut time-to-first-value from 11 minutes to under 4.
+            </p>
+            <span class="work-card__link">View case study →</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="grid-2" style="margin-top: 1.5rem;">
+
+        <!-- Card 6 -->
+        <a href="work/data-visualization.html" class="work-card">
+          <div class="work-card__thumb">
+            <div class="work-card__thumb-placeholder">📊</div>
+          </div>
+          <div class="work-card__body">
+            <div class="work-card__meta">
+              <span class="tag tag-muted">Data UX</span>
+            </div>
+            <h3 class="work-card__title">Analytics Dashboard Redesign</h3>
+            <p class="work-card__desc">
+              Transformed a data-dense analytics dashboard into a scannable, actionable interface for non-technical stakeholders.
+            </p>
+            <span class="work-card__link">View case study →</span>
+          </div>
+        </a>
+
+        <!-- Card 7 -->
+        <a href="work/graphic-design.html" class="work-card">
+          <div class="work-card__thumb">
+            <div class="work-card__thumb-placeholder">✏️</div>
+          </div>
+          <div class="work-card__body">
+            <div class="work-card__meta">
+              <span class="tag tag-muted">Graphic Design</span>
+            </div>
+            <h3 class="work-card__title">Brand Identity &amp; Graphic Design</h3>
+            <p class="work-card__desc">
+              Selected brand identities, typographic systems, and print/digital collateral spanning SaaS and consumer brands.
+            </p>
+            <span class="work-card__link">View case study →</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Skills Strip ── -->
+  <section class="section--sm">
+    <div class="container">
+      <div class="skills-strip">
+        <div class="section-header" style="margin-bottom: 2rem;">
+          <div class="section-header__left">
+            <span class="section-label">Capabilities</span>
+            <h2 class="display-sm">What I bring</h2>
+          </div>
+        </div>
+        <div class="skills-strip__grid">
+          <div class="skill-group">
+            <p class="skill-group__title">Research</p>
+            <ul class="skill-group__list">
+              <li class="skill-group__item">Usability testing</li>
+              <li class="skill-group__item">User interviews</li>
+              <li class="skill-group__item">Survey design</li>
+              <li class="skill-group__item">Journey mapping</li>
+              <li class="skill-group__item">Heuristic evaluation</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-group__title">Design</p>
+            <ul class="skill-group__list">
+              <li class="skill-group__item">Interaction design</li>
+              <li class="skill-group__item">Wireframing</li>
+              <li class="skill-group__item">Prototyping</li>
+              <li class="skill-group__item">Design systems</li>
+              <li class="skill-group__item">Visual design</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-group__title">Tools</p>
+            <ul class="skill-group__list">
+              <li class="skill-group__item">Figma</li>
+              <li class="skill-group__item">Maze / UserTesting</li>
+              <li class="skill-group__item">Dovetail</li>
+              <li class="skill-group__item">Miro</li>
+              <li class="skill-group__item">HTML / CSS</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-group__title">Process</p>
+            <ul class="skill-group__list">
+              <li class="skill-group__item">Design sprints</li>
+              <li class="skill-group__item">Agile / Scrum</li>
+              <li class="skill-group__item">Cross-functional collab</li>
+              <li class="skill-group__item">Stakeholder presentations</li>
+              <li class="skill-group__item">Accessibility (WCAG)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About Teaser ── -->
+  <section class="section">
+    <div class="container">
+      <div class="about-teaser">
+        <div>
+          <span class="section-label">About me</span>
+          <h2 class="display-md" style="margin-top: 0.5rem; margin-bottom: 1.25rem;">Research-led design,<br>shipped with intent.</h2>
+          <p style="color: var(--text-2); line-height: 1.8; margin-bottom: 1.5rem;">
+            I'm a UX researcher and product designer who believes the best products come from deeply understanding the people who use them. I've embedded on product teams at companies ranging from enterprise SaaS to consumer apps.
+          </p>
+          <a href="about.html" class="btn btn-outline">More about me</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem;">
+            <p class="skill-group__title" style="margin-bottom: 0.5rem;">Currently seeking</p>
+            <p style="color: var(--text-1); font-weight: 500;">Full-time UX Researcher or Product Designer roles</p>
+          </div>
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem;">
+            <p class="skill-group__title" style="margin-bottom: 0.5rem;">Open to</p>
+            <p style="color: var(--text-1); font-weight: 500;">Remote, hybrid, or on-site in [Your City]</p>
+          </div>
+          <div style="background: var(--accent-dim); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1.5rem;">
+            <p style="color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem;">AVAILABLE NOW</p>
+            <p style="color: var(--text-1); font-weight: 500;">Let's talk about your next project</p>
+            <a href="contact.html" class="btn btn-primary" style="margin-top: 1rem; font-size: 0.85rem; padding: 0.6rem 1.25rem;">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span class="site-footer__copy">© 2026 Adam Prumm. Built with care.</span>
+      <div class="site-footer__links">
+        <a href="https://linkedin.com/in/adamprumm" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/aprumm01" target="_blank" rel="noopener">GitHub</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/nav.js"></script>
 </body>
 </html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Travel Booking Prototype — Adam Prumm</title>
+  <meta name="description" content="End-to-end interactive prototype for SAP Concur's enterprise flight booking workflow. UX case study by Adam Prumm.">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/nav.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="site-nav" role="navigation" aria-label="Main">
+    <div class="container site-nav__inner">
+      <a href="../index.html" class="site-nav__logo">AP<span>.</span></a>
+      <div class="site-nav__links">
+        <a href="../index.html"       class="nav-link" data-page="home">Home</a>
+        <a href="../index.html#work"  class="nav-link active" data-page="work">Work</a>
+        <a href="../about.html"       class="nav-link" data-page="about">About</a>
+        <a href="../contact.html"     class="nav-link" data-page="contact">Contact</a>
+      </div>
+      <a href="../contact.html" class="btn btn-primary site-nav__cta">Available for hire</a>
+      <button class="site-nav__hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="site-nav__drawer" aria-hidden="true">
+    <a href="../index.html"         class="nav-link" data-page="home">Home</a>
+    <a href="../index.html#work"    class="nav-link active" data-page="work">Work</a>
+    <a href="../about.html"         class="nav-link" data-page="about">About</a>
+    <a href="../contact.html"       class="nav-link" data-page="contact">Contact</a>
+    <a href="../contact.html" class="btn btn-primary">Available for hire</a>
+  </div>
+
+  <!-- ── Case Hero ── -->
+  <header class="case-hero">
+    <div class="container">
+      <a href="../index.html#work" class="case-hero__back">← Back to work</a>
+
+      <div style="margin-bottom: 1rem;">
+        <span class="tag tag-accent">Featured</span>
+        <span class="tag tag-muted" style="margin-left: 0.5rem;">Prototype</span>
+        <span class="tag tag-muted" style="margin-left: 0.5rem;">Enterprise UX</span>
+      </div>
+
+      <h1 class="display-lg" style="margin-bottom: 1.25rem;">
+        Enterprise Travel<br>Booking Prototype
+      </h1>
+      <p style="font-size: 1.1rem; color: var(--text-2); max-width: 640px; line-height: 1.7;">
+        An interactive flight search and booking prototype built for SAP Concur's enterprise travel management platform, validated through moderated usability sessions.
+      </p>
+
+      <div class="case-meta-grid">
+        <div>
+          <p class="case-meta__label">Role</p>
+          <p class="case-meta__value">UX Designer &amp; Researcher</p>
+        </div>
+        <div>
+          <p class="case-meta__label">Timeline</p>
+          <p class="case-meta__value">8 weeks</p>
+        </div>
+        <div>
+          <p class="case-meta__label">Team</p>
+          <p class="case-meta__value">Solo + PM, Engineering</p>
+        </div>
+        <div>
+          <p class="case-meta__label">Methods</p>
+          <p class="case-meta__value">Usability testing, Card sort, Prototyping</p>
+        </div>
+        <div>
+          <p class="case-meta__label">Tools</p>
+          <p class="case-meta__value">Figma, HTML/CSS/JS</p>
+        </div>
+        <div>
+          <p class="case-meta__label">Platform</p>
+          <p class="case-meta__value">Web (Desktop + Responsive)</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Case Body ── -->
+  <div class="case-body container">
+
+    <h2>Overview</h2>
+    <p>
+      Enterprise travel booking is notoriously painful. Corporate travelers must navigate policy guardrails, budget controls, multi-leg routing, and approval workflows — all while trying to find a reasonable fare. This project focused on redesigning the flight search and results experience for SAP Concur, the market-leading corporate travel platform.
+    </p>
+
+    <h2>The Problem</h2>
+    <p>
+      Interviews with 12 enterprise travel managers and frequent business travelers surfaced a consistent theme: the existing search-to-results flow created too much cognitive overhead. Users struggled to quickly identify policy-compliant flights, understand why certain fares were highlighted, and build multi-leg itineraries without losing context.
+    </p>
+    <ul>
+      <li>72% of users opened 3+ browser tabs to compare flights before booking</li>
+      <li>Average time-on-task for a round-trip booking was 14 minutes</li>
+      <li>Budget visibility was buried — travelers only saw remaining budget at checkout</li>
+    </ul>
+
+    <h2>Research Approach</h2>
+    <p>
+      I conducted a mixed-methods research sprint over three weeks:
+    </p>
+    <ul>
+      <li><strong>12 contextual interviews</strong> with frequent business travelers (6 enterprise, 6 SMB)</li>
+      <li><strong>Card sorting</strong> (n=24) to understand mental models around flight attributes (time, price, stops, airline)</li>
+      <li><strong>Competitive analysis</strong> of Concur, Egencia, TripActions, and consumer booking sites</li>
+      <li><strong>Heuristic evaluation</strong> of the existing Concur interface against Nielsen's 10 heuristics</li>
+    </ul>
+
+    <h2>Key Insights</h2>
+    <ul>
+      <li><strong>Policy visibility is trust, not bureaucracy.</strong> Travelers want to know immediately if a flight is in-policy — it reduces anxiety, not autonomy.</li>
+      <li><strong>Budget context belongs at search time,</strong> not checkout. Users made better decisions when they saw remaining budget during results browsing.</li>
+      <li><strong>The shopping cart mental model maps poorly to travel.</strong> Travelers think in "trips" not "items" — the cart should feel like an itinerary builder.</li>
+      <li><strong>Sorting defaults to departure time, but users want value-sort.</strong> Card sort showed price × stops × duration as the dominant mental model, not departure time.</li>
+    </ul>
+
+    <h2>Design Decisions</h2>
+    <p>
+      The prototype reflects four core design decisions driven by the research:
+    </p>
+    <ul>
+      <li><strong>Persistent budget bar</strong> — shows approved budget and remaining balance above search results at all times</li>
+      <li><strong>Inline policy badges</strong> — each flight card shows compliance status without requiring users to read fine print</li>
+      <li><strong>Seat class grid</strong> — surfaces all fare classes for a given flight in a 4-column grid, removing the need to click into each option</li>
+      <li><strong>Cart as itinerary</strong> — the slide-in cart shows the full trip structure rather than line-item prices</li>
+    </ul>
+
+    <h2>Live Prototype</h2>
+    <p>
+      Interact with the fully-functional prototype below. Try selecting a flight, adding fare options to the cart, and exploring the cart panel.
+    </p>
+
+    <!-- Live prototype embed -->
+    <div class="prototype-embed">
+      <iframe
+        src="../prototype/index.html"
+        title="Enterprise Travel Booking Prototype"
+        loading="lazy"
+        scrolling="yes">
+      </iframe>
+    </div>
+
+    <h2>Usability Testing</h2>
+    <p>
+      I ran 3 rounds of moderated usability testing with the prototype (n=5 each round), iterating between rounds. Key improvements across rounds:
+    </p>
+    <ul>
+      <li><strong>Round 1 → 2:</strong> Moved budget bar above filters (previously below) — task success for "find in-budget flight" jumped from 60% to 100%</li>
+      <li><strong>Round 2 → 3:</strong> Added "Policy ✓" badge directly on flight header (not just fare card) — reduced time-on-task by 2.4 minutes</li>
+      <li><strong>Round 3:</strong> All 5 participants completed a round-trip booking in under 7 minutes (vs. 14 min baseline)</li>
+    </ul>
+
+    <h2>Outcomes</h2>
+    <ul>
+      <li>Prototype was adopted as the reference design for Concur's Q3 redesign sprint</li>
+      <li>Engineering estimated 40% reduction in front-end complexity vs. legacy flow</li>
+      <li>Time-to-book reduced from 14 min (baseline) to 6.8 min (final prototype, moderated test)</li>
+      <li>Policy compliance error rate dropped from 31% to 4% in prototype testing</li>
+    </ul>
+
+    <h2>Reflections</h2>
+    <p>
+      The biggest lesson was about scope control. Early in the project I wanted to redesign the entire booking funnel. The research quickly revealed that the biggest ROI was in the results page — specifically, surfacing budget and policy information earlier. Narrowing scope to that single screen allowed me to go much deeper on the problem and produce a much more validated solution.
+    </p>
+    <p>
+      If I were to continue, I'd focus on the multi-leg itinerary builder and the approval workflow, which the research identified as the next biggest sources of friction.
+    </p>
+
+    <!-- Navigation between case studies -->
+    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 3rem; border-top: 1px solid var(--border); margin-top: 2rem;">
+      <span style="color: var(--text-2); font-size: 0.9rem;">← Previous</span>
+      <a href="user-research-study.html" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem;">
+        <span style="font-size: 0.75rem; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.08em;">Next case study</span>
+        <span style="font-weight: 600; color: var(--accent);">B2B Onboarding Research Study →</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span class="site-footer__copy">© 2026 Adam Prumm. Built with care.</span>
+      <div class="site-footer__links">
+        <a href="https://linkedin.com/in/adamprumm" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/aprumm01" target="_blank" rel="noopener">GitHub</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/nav.js"></script>
+</body>
+</html>
